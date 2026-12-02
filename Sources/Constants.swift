@@ -32,7 +32,8 @@ public enum Constants {
         public static let clientID                = "XABBG36SBA"
         public static let protocolVersion         = "QH65B2"
         public static let servicesProtocolVersion = "v1"
-        public static let userAgent               = "Xcode"
+        // viewDeveloper.action answered 403 to "Xcode" after a full sign-in; iloader sends its akd agent here too.
+        public static let userAgent               = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0"
     }
 
     public static let defaultAccountRepairMessage = "Your Apple ID requires account verification or terms agreement.\n" + 

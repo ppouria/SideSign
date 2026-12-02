@@ -292,7 +292,8 @@ public final class DeveloperPortal: DeveloperPortalAPI, Sendable {
         var parameters: [String: any Sendable] = [
             "clientId": h.developerServices.clientID,
             "protocolVersion": h.developerServices.protocolVersion,
-            "requestId": UUID().uuidString.uppercased()
+            "requestId": UUID().uuidString.uppercased(),
+            "userLocale": ["en_US"]
         ]
 
         if let team {
@@ -391,7 +392,7 @@ public final class DeveloperPortal: DeveloperPortalAPI, Sendable {
         } catch {
             let rawStr = String(data: data, encoding: .utf8) ?? data.hexEncodedString()
             debugLog("[SideSign] sendRequest failed to decode \(T.self): \(error). Raw payload: \(rawStr)")
-            throw ServerError.invalidResponseFormat(rawPayload: rawStr)
+            throw ServerError.invalidResponseFormat(rawPayload: "[HTTP \(statusCode) \(requestURL.lastPathComponent)]\n\(rawStr)")
         }
     }
 
