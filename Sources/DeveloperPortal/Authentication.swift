@@ -298,7 +298,18 @@ public extension DeveloperPortal {
             expirationDate: fetchedToken.expirationDate,
             timeToLive: fetchedToken.timeToLive
         )
-        let account = try await fetchAccount(session: session)
+        let account: Account
+        do {
+            account = try await fetchAccount(session: session)
+        } catch ServerError.invalidResponseFormat(let rawPayload) {
+            // Needs proper testing: Apple answers viewDeveloper.action with an HTML 403 after a full sign-in, and
+            // iloader's isideload never calls it. Take the account from the sign-in response instead.
+            debugLog("[SideSign] fetchAccount got a non-plist answer, using the sign-in response instead: \(rawPayload.prefix(80))")
+            account = Account(appleID: sanitizedAppleID,
+                              identifier: dsid,
+                              firstName: decryptedDictionary["fn"] as? String ?? "",
+                              lastName: decryptedDictionary["ln"] as? String ?? "")
+        }
         return AuthSession(account: account, session: session)
     }
 
