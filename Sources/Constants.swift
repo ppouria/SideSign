@@ -15,7 +15,10 @@ public enum Constants {
         public static let service        = "iCloud"
         public static let headerVersion  = "1.0.1"
         public static let authApp        = "com.apple.gs.xcode.auth"
-        public static let userAgent      = "AuthKit/1 (Macintosh; OS X 26.6) (com.apple.dt.Xcode/26.0)"
+        // The akd identity iloader 2.4.3 sends to gsa.apple.com on every request, 2FA included.
+        // Apple has answered "macOS;" client info with HTTP 503 since Nov 2026 (SideStore#1745).
+        public static let userAgent      = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0"
+        public static let xcodeVersion   = "27.0 (27A5218g)"
     }
 
     // https://idmsa.apple.com/appleauth/auth/devices
@@ -126,8 +129,9 @@ public enum Constants {
     }
 
     public enum Anisette {
-        public static let defaultClientInfo     = AnisetteConstants.defaultClientInfo
-        public static let defaultUserAgent      = AnisetteConstants.defaultUserAgent
+        // AnisetteKit's own defaults still say "macOS;" (HTTP 503 since Nov 2026). These are iloader 2.4.3's.
+        public static let defaultClientInfo     = "<MacBookPro17,1> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        public static let defaultUserAgent      = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0"
 
         public enum URLs {
             public static let grandSlamLookup   = AnisetteConstants.URLs.grandSlamLookup

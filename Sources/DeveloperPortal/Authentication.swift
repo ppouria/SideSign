@@ -320,8 +320,10 @@ public extension DeveloperPortal {
         let headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
             "X-MMe-Client-Info": anisetteData.clientInfo,
-            "Accept": "*/*",
+            "Accept": "text/x-xml-plist",
             "User-Agent": h.grandSlam.userAgent,
+            "X-Xcode-Version": Constants.GrandSlam.xcodeVersion,
+            "X-Apple-App-Info": h.grandSlam.authApp,
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
@@ -904,7 +906,7 @@ public extension DeveloperPortal {
             "Accept": "application/x-buddyml",
             "Accept-Language": "en-us",
             "Content-Type": "application/x-plist",
-            "User-Agent": h.developerServices.userAgent,
+            "User-Agent": h.grandSlam.userAgent,
             "X-Apple-App-Info": h.grandSlam.authApp,
             "X-Xcode-Version": context.xcodeVersion,
             "X-Apple-Identity-Token": encodedIdentityToken,
